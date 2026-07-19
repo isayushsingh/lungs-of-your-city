@@ -1,0 +1,65 @@
+@import url('https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&display=swap');
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root { --mono: 'Courier Prime', 'Courier New', ui-monospace, monospace; }
+
+body { background: #fff; color: #111; font-family: var(--mono); }
+
+.citybox input {
+  font-family: var(--mono); font-size: 15px; padding: 11px 10px;
+  border: 1.5px solid #111; border-radius: 0; background: #fff;
+  width: 100%; text-align: center; color: #111;
+}
+.citybox input:focus { outline: 2px solid #111; outline-offset: 2px; }
+.citybox ul {
+  list-style: none; border: 1.5px solid #111; border-top: none;
+  max-height: 200px; overflow-y: auto;
+  position: absolute; left: 0; right: 0; background: #fff; z-index: 5;
+}
+.citybox li {
+  padding: 9px 12px; font-size: 14px; cursor: pointer;
+  display: flex; justify-content: space-between; gap: 8px;
+}
+.citybox li:hover, .citybox li.hi { background: #111; color: #fff; }
+.citybox li span { color: #999; font-size: 12px; white-space: nowrap; }
+.citybox li:hover span, .citybox li.hi span { color: #ccc; }
+
+.liquid { transition: transform 2.4s cubic-bezier(.3,.7,.3,1); }
+.wave { animation: drift 3.5s linear infinite; }
+@keyframes drift { from { transform: translateX(0); } to { transform: translateX(-88px); } }
+
+.lifebar, .lifebar-cut { transition: width 2.4s cubic-bezier(.3,.7,.3,1); }
+
+.share-btn, .sources-btn {
+  font-family: var(--mono); border-radius: 0; cursor: pointer;
+}
+.share-btn {
+  font-size: 14px; letter-spacing: .15em; padding: 13px 28px;
+  background: #111; color: #fff; border: none;
+}
+.share-btn:active { transform: translateY(1px); }
+.sources-btn {
+  font-size: 12px; background: none; border: none;
+  color: #999; text-decoration: underline; text-underline-offset: 3px;
+}
+.sources-btn:hover { color: #111; }
+
+dialog.sources {
+  font-family: var(--mono); border: 1.5px solid #111; border-radius: 0;
+  padding: 28px; max-width: 440px; width: calc(100% - 32px);
+  font-size: 13px; line-height: 1.8;
+  position: fixed; top: 50%; left: 50%; margin: 0;
+  transform: translate(-50%, -50%);
+  max-height: calc(100% - 64px); overflow-y: auto;
+}
+dialog.sources::backdrop { background: rgba(255,255,255,.85); }
+dialog.sources h2 { font-size: 13px; letter-spacing: .25em; margin-bottom: 14px; }
+dialog.sources p { margin-bottom: 12px; }
+dialog.sources a { color: #111; }
+dialog.sources small { color: #888; display: block; margin-top: 14px; line-height: 1.7; }
+
+@media (prefers-reduced-motion: reduce) {
+  .liquid, .lifebar, .lifebar-cut { transition: none; }
+  .wave { animation: none; }
+}
