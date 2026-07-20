@@ -118,7 +118,7 @@ export default function CityCard() {
             <img src={tier.image} alt={`${tier.name} foil`} style={styles.cardArt} />
 
             <div style={styles.photoSlot}>
-              <CityPhoto src={`/images/cities/${city.slug}.png`} fg={tier.fg} />
+              <CityPhoto src={`/images/cities/${city.slug}.webp`} fg={tier.fg} />
             </div>
 
             <div style={{ ...styles.ovr, color: tier.fg }}>{city.overall}</div>
@@ -369,22 +369,27 @@ const styles = {
   },
   photoSlot: {
     position: "absolute",
-    left: "17%",
-    right: "17%",
-    top: "27%",
-    height: "22%",
-    borderRadius: 10,
+    left: "11%",
+    right: "10%",
+    top: "10%",
+    height: "50%",
     overflow: "hidden",
+    // fades the bottom ~40% of the photo to transparent so it blends into
+    // the card's own foil instead of ending in a hard rectangular edge
+    WebkitMaskImage: "linear-gradient(to bottom, black 0%, black 58%, transparent 96%)",
+    maskImage: "linear-gradient(to bottom, black 0%, black 58%, transparent 96%)",
   },
   photoImg: {
     width: "100%",
     height: "100%",
-    objectFit: "cover",
+    objectFit: "contain",
+    objectPosition: "center bottom",
     display: "block",
   },
   photoPlaceholder: {
     width: "100%",
-    height: "100%",
+    height: "78%",
+    marginTop: "8%",
     display: "flex",
     flexDirection: "column",
     alignItems: "center",
@@ -423,18 +428,19 @@ const styles = {
     position: "absolute",
     left: "10%",
     right: "10%",
-    top: "51.5%",
+    top: "55.5%",
     textAlign: "center",
   },
   cityName: {
     fontFamily: "'Fraunces', serif",
-    fontWeight: 600,
-    fontSize: 22,
+    fontWeight: 800,
+    fontSize: 25,
     lineHeight: 1.1,
   },
   stateName: {
     fontFamily: "'IBM Plex Sans', sans-serif",
-    fontSize: 11,
+    fontSize: 15,
+    fontWeight: 800,
     opacity: 0.75,
     marginTop: 2,
   },

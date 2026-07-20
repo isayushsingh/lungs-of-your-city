@@ -313,23 +313,23 @@ export function overallOf(stats) {
 export const TIERS = {
   ULTIMATE: {
     key: "ULTIMATE", name: "Ultimate", min: 70,
-    image: "/images/blue tier.png", fg: "#ffffff", accent: "#4a8fe0",
+    image: "/images/blue tier.webp", fg: "#ffffff", accent: "#4a8fe0",
   },
   PRESTIGE: {
     key: "PRESTIGE", name: "Special Gold", min: 65,
-    image: "/images/gold rare tier.png", fg: "#ffffff", accent: "#e08a1f",
+    image: "/images/gold rare tier.webp", fg: "#ffffff", accent: "#e08a1f",
   },
   GOLD: {
     key: "GOLD", name: "Gold", min: 60,
-    image: "/images/gold tier.png", fg: "#2b2107", accent: "#c9a13a",
+    image: "/images/gold tier.webp", fg: "#2b2107", accent: "#c9a13a",
   },
   SILVER: {
     key: "SILVER", name: "Silver", min: 55,
-    image: "/images/silver tier.png", fg: "#20242b", accent: "#9aa3ab",
+    image: "/images/silver tier.webp", fg: "#20242b", accent: "#9aa3ab",
   },
   BRONZE: {
     key: "BRONZE", name: "Bronze", min: 0,
-    image: "/images/bronze tier.png", fg: "#2b1706", accent: "#c9884a",
+    image: "/images/bronze tier.webp", fg: "#2b1706", accent: "#c9884a",
   },
 };
 
